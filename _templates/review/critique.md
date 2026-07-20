@@ -4,6 +4,8 @@ Claim assessment: <SUBSTANTIATED | PARTIALLY SUBSTANTIATED | UNSUBSTANTIATED>
 Claim under review: <exact words>
 Review boundary: <what evidence was and was not supplied>
 
+*Delete the finding block when the exact claim is SUBSTANTIATED with no material fault.*
+
 ## Finding 1: <specific contradiction, overreach, ambiguity, or omission>
 Claim: <material subclaim>
 Evidence status: <OBSERVED | INFERRED | MISSING>
@@ -22,4 +24,3 @@ rewriting the builder's claim for them.>
 
 This critique assesses support for a launch claim. It is not a security
 assessment, penetration test, compliance review, or launch approval.
-

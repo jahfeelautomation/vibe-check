@@ -59,6 +59,13 @@ class CritiqueValidatorTests(unittest.TestCase):
         errors = self.check(critique(finding(1, "MISSING: dated restore-test result", "MISSING"), "UNSUBSTANTIATED"))
         self.assertEqual([], errors)
 
+    def test_accepts_zero_findings_only_for_substantiated_claim(self):
+        self.assertEqual([], self.check(critique("", "SUBSTANTIATED")))
+        for assessment in ("PARTIALLY SUBSTANTIATED", "UNSUBSTANTIATED"):
+            with self.subTest(assessment=assessment):
+                errors = self.check(critique("", assessment))
+                self.assertTrue(any("at least one" in error for error in errors))
+
     def test_rejects_more_than_three_findings(self):
         errors = self.check(critique("\n".join(finding(n) for n in range(1, 5))))
         self.assertTrue(any("no more than three" in error for error in errors))

@@ -47,8 +47,9 @@ Look for one of four faults:
 ## 5. Select no more than three findings
 
 Rank by consequence to users or clients, then by how directly the evidence
-supports the critique. Drop lower-value observations. If the claim is narrow
-and well supported, return one precise limitation rather than inventing defects.
+supports the critique. Drop lower-value observations. If the exact claim is
+narrow and fully supported, return zero findings and keep the claim ceiling and
+boundary rather than inventing a limitation outside the frozen claim.
 
 ## 6. Critique, never rewrite
 
@@ -97,5 +98,5 @@ assessment, penetration test, compliance review, or launch approval.
 ```
 
 Repeat the finding block only when another finding materially changes the
-assessment. Never exceed three.
-
+assessment. Delete it entirely for a `SUBSTANTIATED` critique with no material
+fault. Never exceed three.

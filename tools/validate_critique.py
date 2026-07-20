@@ -103,12 +103,13 @@ def validate(text: str, root: Path) -> list[str]:
     root = Path(root)
 
     assessment = re.search(r"^Claim assessment:\s*(.+)$", text, re.MULTILINE)
-    if not assessment or assessment.group(1).strip() not in ASSESSMENTS:
+    assessment_value = assessment.group(1).strip() if assessment else None
+    if assessment_value not in ASSESSMENTS:
         errors.append("Claim assessment must use SUBSTANTIATED, PARTIALLY SUBSTANTIATED, or UNSUBSTANTIATED.")
 
     blocks = _finding_blocks(text)
-    if not blocks:
-        errors.append("The critique must contain at least one numbered finding.")
+    if not blocks and assessment_value != "SUBSTANTIATED":
+        errors.append("A PARTIALLY SUBSTANTIATED or UNSUBSTANTIATED critique must contain at least one numbered finding.")
     if len(blocks) > 3:
         errors.append("The critique may contain no more than three findings.")
     expected_numbers = list(range(1, len(blocks) + 1))
@@ -160,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print("VALIDATION PASSED: structure is bounded, cited, and non-rewriting.")
+    print("VALIDATION PASSED: structure and citations are bounded; human boundary review is still required.")
     return 0
 
 

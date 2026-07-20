@@ -57,7 +57,9 @@ private hostnames, client identifiers, or personal data in the public review.
 
 ## Output contract
 
-Every critique contains one to three findings. Each finding must name:
+A critique contains zero to three findings. Zero is valid only when the exact
+claim is `SUBSTANTIATED`; partial or unsupported claims require at least one.
+Each finding must name:
 
 `Claim -> Evidence status -> Evidence -> Gap -> Consequence -> Next evidence -> Confidence`
 
@@ -66,9 +68,10 @@ Evidence is labeled `OBSERVED`, `INFERRED`, or `MISSING`. The overall claim is
 assess the claim, not whether the application should launch.
 
 [`tools/validate_critique.py`](tools/validate_critique.py) blocks structurally
-invalid output: more than three findings, missing fields, unresolved local
-citations, code fences, diffs, unknown labels, or launch-approval language. It
-cannot judge whether a finding is substantively correct.
+invalid output: invalid finding counts, missing fields, unresolved local
+citations, code fences, diffs, unknown labels, and recognized launch-approval
+phrases. It cannot judge whether a finding is substantively correct or enforce
+the full no-approval/no-rewrite boundary; the human check does that.
 
 ```shell
 python tools/validate_critique.py path/to/critique.md --root path/to/evidence

@@ -15,7 +15,8 @@ One job: hold the evidence and critique for one launch claim.
 
 1. Freeze the exact claim and boundary in `launch-claim.md`.
 2. Classify only supplied artifacts in `evidence-ledger.md`.
-3. Write one to three findings into `critique.md`.
+3. Write zero to three findings into `critique.md`; zero is allowed only when
+   the exact frozen claim is `SUBSTANTIATED`.
 4. Run `../../tools/validate_critique.py critique.md --root <evidence-root>`.
 
 ## Output
@@ -26,4 +27,3 @@ One job: hold the evidence and critique for one launch claim.
 
 Reject any finding that cannot point to evidence or name the missing evidence,
 and reject any passage that fixes the work or approves the launch.
-

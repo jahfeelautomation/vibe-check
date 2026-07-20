@@ -10,7 +10,8 @@ ready to launch. Vibe Check edits that claim instead of trusting it."
 Show `fixtures/flawed-app/launch-claim.md`, then the three small source files.
 
 "The bundle says admins alone can delete records, no privileged secret reaches
-the browser, and traffic is encrypted. The evidence contradicts all three."
+the browser, and traffic is encrypted. The supplied evidence cannot support all
+three."
 
 **0:20 - 0:34**
 
@@ -26,9 +27,10 @@ Run:
 
 `python tools/validate_critique.py evidence/demo/flawed-critique.md --root fixtures/flawed-app`
 
-"The validator checks the promises a machine can check: structure, citation,
-finding limit, and no rewrite or launch blessing. It does not pretend to verify
-security."
+"The validator checks the promises a machine can check: structure, citations,
+the finding limit, and recognized prohibited patterns. Human review still
+enforces the no-rewrite and no-launch-blessing boundary. It does not pretend to
+verify security."
 
 **0:45 - 0:55**
 
@@ -41,4 +43,3 @@ abstention."
 
 "Working is not evidence. Vibe Check shows exactly where the launch claim stops
 being supportable."
-
