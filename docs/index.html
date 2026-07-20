@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vibe Check edits the evidence behind an AI-built app's launch claim.">
+  <title>Vibe Check | Edit the launch claim</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f6f3ea;
+      --muted: #aaa99f;
+      --paper: #11120f;
+      --panel: #191a16;
+      --line: #34362e;
+      --acid: #d8ff45;
+      --warn: #ff8066;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+    .shell { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 72px; border-bottom: 1px solid var(--line);
+    }
+    .brand { font: 800 0.92rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.12em; }
+    .topbar a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    .topbar a:hover { color: var(--ink); }
+    .hero { padding: clamp(64px, 10vw, 124px) 0 72px; display: grid; gap: 48px; }
+    .eyebrow { color: var(--acid); font: 700 0.78rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 16px 0 22px; max-width: 900px; font-size: clamp(3rem, 9vw, 7.2rem); line-height: 0.92; letter-spacing: -0.07em; }
+    .lede { max-width: 720px; margin: 0; color: var(--muted); font-size: clamp(1.08rem, 2.2vw, 1.38rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border: 1px solid var(--line); text-decoration: none; font-weight: 800; }
+    .button.primary { background: var(--acid); color: #11120f; border-color: var(--acid); }
+    .button:hover { transform: translateY(-1px); }
+    .claim-card { border: 1px solid var(--line); background: var(--panel); }
+    .claim-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); font: 700 0.76rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+    .status { color: var(--warn); }
+    .claim-body { padding: clamp(22px, 4vw, 40px); }
+    .claim { margin: 0 0 34px; font-size: clamp(1.35rem, 3vw, 2.15rem); line-height: 1.28; }
+    .finding { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .number { color: var(--acid); font: 800 0.84rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .finding h2 { margin: -4px 0 8px; font-size: 1.05rem; }
+    .finding p { margin: 0; color: var(--muted); }
+    section { padding: 80px 0; border-top: 1px solid var(--line); }
+    .section-title { margin: 0 0 34px; max-width: 740px; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -0.045em; }
+    .grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+    .tile { background: var(--paper); padding: 26px; min-height: 220px; }
+    .tile small { color: var(--acid); font: 700 0.75rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .tile h3 { margin: 28px 0 10px; font-size: 1.25rem; }
+    .tile p { margin: 0; color: var(--muted); }
+    .proof a { display: block; text-decoration: none; }
+    .proof a:hover h3 { text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 5px; }
+    .boundary { display: grid; gap: 24px; align-items: end; }
+    .boundary p { max-width: 720px; color: var(--muted); font-size: 1.1rem; }
+    footer { padding: 34px 0 52px; color: var(--muted); font-size: 0.9rem; }
+    @media (min-width: 840px) {
+      .hero { grid-template-columns: 1.1fr 0.9fr; align-items: end; }
+      .hero-copy { grid-column: 1 / -1; }
+      .boundary { grid-template-columns: 1fr auto; }
+    }
+    @media (max-width: 839px) {
+      .grid.three, .grid.four { grid-template-columns: 1fr; }
+      .tile { min-height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <div class="brand">VIBE CHECK / 01</div>
+    <a href="https://github.com/jahfeelautomation/vibe-check">View repository</a>
+  </header>
+
+  <main>
+    <div class="shell hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Launch-claim evidence editor</div>
+        <h1>It runs.<br>Prove the rest.</h1>
+        <p class="lede">Vibe Check finds the three places where an AI-built app's launch claim outruns its evidence. It cites the gap and hands the judgment back to the builder.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/jahfeelautomation/vibe-check#five-minute-quick-start">Run a five-minute check</a>
+          <a class="button" href="#proof">See the receipts</a>
+        </div>
+      </div>
+
+      <article class="claim-card" aria-labelledby="sample-claim">
+        <div class="claim-head"><span>Claim under review</span><span class="status">Unsubstantiated</span></div>
+        <div class="claim-body">
+          <p class="claim" id="sample-claim">“Only admins can delete customer records.”</p>
+          <div class="finding">
+            <span class="number">01</span>
+            <div><h2>The destructive route has no visible authorization boundary.</h2><p><code>src/admin-route.ts:3</code> calls the delete operation without the claimed admin wrapper. Next evidence: a route test rejecting anonymous and non-admin requests.</p></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section>
+      <div class="shell">
+        <div class="eyebrow">The editorial method</div>
+        <h2 class="section-title">Not another 47-point security checklist.</h2>
+        <div class="grid three">
+          <article class="tile"><small>01 / FREEZE</small><h3>Keep the exact claim</h3><p>No quiet rewriting. Ambiguity is part of the material under review.</p></article>
+          <article class="tile"><small>02 / TRACE</small><h3>Label the evidence</h3><p>Observed, inferred, or missing. Code does not magically prove the live server.</p></article>
+          <article class="tile"><small>03 / RETURN</small><h3>Choose the consequential three</h3><p>Contradiction, overreach, ambiguity, or omission. Then request the next evidence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="shell proof">
+        <div class="eyebrow">Proof, not promises</div>
+        <h2 class="section-title">Four runs. Four different reasons to trust the restraint.</h2>
+        <div class="grid four">
+          <a class="tile" href="https://github.com/jahfeelautomation/vibe-check/blob/main/evidence/demo/flawed-critique.md"><small>PLANTED FAULTS</small><h3>Finds all three</h3><p>Client secret, open destructive route, and unsupported encryption claim.</p></a>
+          <a class="tile" href="https://github.com/jahfeelautomation/vibe-check/blob/main/evidence/demo/clean-critique.md"><small>CLEAN CASE</small><h3>Invents nothing</h3><p>It names only the boundary the evidence cannot cross.</p></a>
+          <a class="tile" href="https://github.com/jahfeelautomation/vibe-check/blob/main/evidence/demo/missing-critique.md"><small>MISSING EVIDENCE</small><h3>Refuses to bless</h3><p>Plausible source is not a deployment or restore result.</p></a>
+          <a class="tile" href="https://github.com/jahfeelautomation/vibe-check/tree/main/evidence/real-app"><small>REAL APP</small><h3>Broad to supportable</h3><p>A sanitized before-and-after edit with its privacy limit intact.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell boundary">
+        <div>
+          <div class="eyebrow">Hard boundary</div>
+          <h2 class="section-title">This is an editor, not a certificate.</h2>
+          <p>Vibe Check does not approve launch, certify security, perform penetration testing, or write the fix. It exposes where the builder's claim stops being supported.</p>
+        </div>
+        <a class="button primary" href="https://github.com/jahfeelautomation/vibe-check">Open the ICM folder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">Open source under the MIT License. Built as a portable ICM workspace.</footer>
+</body>
+</html>

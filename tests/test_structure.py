@@ -54,5 +54,23 @@ class IcmStructureTests(unittest.TestCase):
         self.assertTrue((ROOT / "_templates").is_dir())
         self.assertTrue((ROOT / "evidence").is_dir())
 
+    def test_readme_is_cold_startable(self):
+        readme_path = ROOT / "README.md"
+        self.assertTrue(readme_path.exists())
+        readme = readme_path.read_text(encoding="utf-8").lower()
+        for token in (
+            "five-minute quick start",
+            "supported scenario",
+            "input bundle",
+            "output contract",
+            "what vibe check does not do",
+            "validate_critique.py",
+            "demo",
+            "license",
+        ):
+            self.assertIn(token, readme)
+        self.assertTrue((ROOT / "LICENSE").is_file())
+        self.assertTrue((ROOT / "docs" / "index.html").is_file())
+
 if __name__ == "__main__":
     unittest.main()
