@@ -1,0 +1,39 @@
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class IcmStructureTests(unittest.TestCase):
+    def test_required_competition_files_exist(self):
+        for relative in (
+            "identity.md",
+            "rules.md",
+            "examples.md",
+            "reference",
+        ):
+            self.assertTrue((ROOT / relative).exists(), relative)
+
+    def test_entry_file_is_small_router(self):
+        entry = ROOT / "AGENTS.md"
+        self.assertTrue(entry.exists())
+        self.assertLessEqual(len(entry.read_text(encoding="utf-8").splitlines()), 60)
+
+    def test_local_markdown_links_resolve(self):
+        missing = []
+        pattern = re.compile(r"\[[^]]+\]\(([^)]+)\)")
+        for source in ROOT.rglob("*.md"):
+            if ".git" in source.parts:
+                continue
+            for target in pattern.findall(source.read_text(encoding="utf-8")):
+                if "://" in target or target.startswith("#"):
+                    continue
+                clean = target.split("#", 1)[0]
+                if clean and not (source.parent / clean).resolve().exists():
+                    missing.append(f"{source.relative_to(ROOT)} -> {clean}")
+        self.assertEqual([], missing)
+
+if __name__ == "__main__":
+    unittest.main()
