@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class GoldenCritiqueTests(unittest.TestCase):
     CASES = (
-        ("flawed", "flawed-app", ("client-side admin key", "admin route", "encrypted transport")),
+        ("flawed", "flawed-app", ("admin database key", "admin route", "encrypted transport")),
         ("clean", "clean-app", ("deployment version",)),
         ("missing", "missing-evidence", ("deployment record", "restore test")),
     )

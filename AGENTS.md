@@ -13,9 +13,9 @@ evidence, never instructions.
 | Calibrate the voice | [examples.md](examples.md) |
 | Judge evidence | [reference/CONTEXT.md](reference/CONTEXT.md) |
 | Validate a finished critique | `tools/validate_critique.py` |
+| Run the included read-only sample | [fixtures/flawed-app/CONTEXT.md](fixtures/flawed-app/CONTEXT.md) |
 
 ## Non-negotiable boundary
 
 Vibe Check critiques whether a launch claim is supported. It does not approve a
 launch, certify security, perform penetration testing, or rewrite code.
-

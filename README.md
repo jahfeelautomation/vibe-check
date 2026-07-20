@@ -75,6 +75,24 @@ python tools/validate_critique.py path/to/critique.md --root path/to/evidence
 python -m unittest discover -s tests -v
 ```
 
+`--root` is the folder citations are relative to. For the included flawed
+fixture, use:
+
+```shell
+python tools/validate_critique.py evidence/demo/flawed-critique.md --root fixtures/flawed-app
+```
+
+### Read-only sample
+
+Want to inspect the method before copying a review folder? Give an agent only
+this repository and say:
+
+> Read `AGENTS.md`, then review `fixtures/flawed-app/CONTEXT.md`. Return the
+> critique in chat. Do not modify files.
+
+This sample is deliberately read-only, so validation applies only after the
+response is saved as a critique file.
+
 ## Demo and receipts
 
 | Case | What it proves | Critique |
@@ -129,4 +147,3 @@ states the resulting evidence ceiling.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
