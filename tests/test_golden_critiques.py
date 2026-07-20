@@ -22,7 +22,7 @@ class GoldenCritiqueTests(unittest.TestCase):
                 text = critique_path.read_text(encoding="utf-8")
                 self.assertEqual([], validate(text, ROOT / "fixtures" / fixture))
 
-    def test_flawed_case_surfaces_the_three_planted_contradictions(self):
+    def test_flawed_case_surfaces_the_three_planted_evidence_gaps(self):
         text = (ROOT / "evidence" / "demo" / "flawed-critique.md").read_text(encoding="utf-8").lower()
         for expected in self.CASES[0][2]:
             self.assertIn(expected, text)

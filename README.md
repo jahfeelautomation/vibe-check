@@ -100,7 +100,7 @@ response is saved as a critique file.
 
 | Case | What it proves | Critique |
 |---|---|---|
-| Deliberately flawed app | Finds three planted contradictions and cites each source line | [Read](evidence/demo/flawed-critique.md) |
+| Deliberately flawed app | Finds three planted evidence gaps and cites each source line | [Read](evidence/demo/flawed-critique.md) |
 | Clean bounded claim | Does not invent a defect; names only the deployment-evidence ceiling | [Read](evidence/demo/clean-critique.md) |
 | Missing evidence | Abstains instead of blessing plausible source code | [Read](evidence/demo/missing-critique.md) |
 | Sanitized real app | Broad claim becomes a narrower, supportable claim after critique | [Before](evidence/real-app/critique-before.md) / [After](evidence/real-app/critique-after.md) |

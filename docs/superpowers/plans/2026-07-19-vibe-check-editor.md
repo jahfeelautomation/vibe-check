@@ -131,7 +131,7 @@ Run: `git add _templates tests/test_structure.py && git commit -m "feat: add reu
 
 - [ ] **Step 1: Write golden-output tests**
 
-Assert all three critiques pass structural validation, citations resolve, the flawed case names the planted contradictions, the clean case does not invent a security defect, and the missing case remains unsubstantiated rather than approving launch.
+Assert all three critiques pass structural validation, citations resolve, the flawed case names the planted evidence gaps, the clean case does not invent a security defect, and the missing case remains unsubstantiated rather than approving launch.
 
 - [ ] **Step 2: Run and verify failure**
 
@@ -258,4 +258,3 @@ Serve `docs/`, open the actual local URL, verify the intended path and visible c
 Provide the adviser the focused diff plus test and browser evidence. Resolve substantive issues, rerun verification, then commit the evidence and fix log.
 
 Run: `git add evidence/cold-walk . && git commit -m "test: document cold walk and final verification"`
-
