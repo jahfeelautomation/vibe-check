@@ -35,5 +35,19 @@ class IcmStructureTests(unittest.TestCase):
                     missing.append(f"{source.relative_to(ROOT)} -> {clean}")
         self.assertEqual([], missing)
 
+    def test_review_template_has_required_inputs_and_human_gate(self):
+        template = ROOT / "_templates" / "review" / "launch-claim.md"
+        self.assertTrue(template.exists())
+        text = template.read_text(encoding="utf-8").lower()
+        for token in (
+            "launch claim",
+            "audience",
+            "authentication and data boundary",
+            "deployment target",
+            "evidence ledger",
+            "human check",
+        ):
+            self.assertIn(token, text)
+
 if __name__ == "__main__":
     unittest.main()
