@@ -49,5 +49,10 @@ class IcmStructureTests(unittest.TestCase):
         ):
             self.assertIn(token, text)
 
+    def test_factory_and_product_are_separate(self):
+        self.assertTrue((ROOT / "reference").is_dir())
+        self.assertTrue((ROOT / "_templates").is_dir())
+        self.assertTrue((ROOT / "evidence").is_dir())
+
 if __name__ == "__main__":
     unittest.main()
