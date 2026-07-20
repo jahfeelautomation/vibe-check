@@ -42,6 +42,20 @@ class GoldenCritiqueTests(unittest.TestCase):
             line for line in text.splitlines() if not line.startswith("claim under review:")
         ))
 
+    def test_real_app_before_and_after_stay_inside_public_evidence(self):
+        evidence_root = ROOT / "evidence" / "real-app"
+        before = (evidence_root / "critique-before.md").read_text(encoding="utf-8")
+        after = (evidence_root / "critique-after.md").read_text(encoding="utf-8")
+        self.assertEqual([], validate(before, evidence_root))
+        self.assertEqual([], validate(after, evidence_root))
+        self.assertIn("Claim assessment: UNSUBSTANTIATED", before)
+        self.assertIn("Claim assessment: SUBSTANTIATED", after)
+        public_text = "\n".join(
+            path.read_text(encoding="utf-8") for path in evidence_root.glob("*.md")
+        ).lower()
+        for forbidden in ("wrapdesk", "peter", "millinfo", "nerve-survey", "github_pat_", "ghp_"):
+            self.assertNotIn(forbidden, public_text)
+
 
 if __name__ == "__main__":
     unittest.main()
