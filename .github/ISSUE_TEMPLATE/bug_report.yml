@@ -1,0 +1,33 @@
+name: Wrong or missing critique
+description: Vibe Check gave a critique that was wrong, vague, or missed a real gap, or a tool failed.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Use sanitized or made-up evidence only: no real client data, keys or passwords.
+  - type: textarea
+    id: claim
+    attributes:
+      label: The launch claim you gave
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong?
+      description: Quote the critique line, and say what it should have said instead.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which coding agent ran it?
+      placeholder: Claude Code, Codex, other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Tool output
+      description: For example the output of tools/validate_critique.py.
+      render: text

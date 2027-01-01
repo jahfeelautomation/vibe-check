@@ -1,0 +1,17 @@
+name: Idea or request
+description: Suggest a rule, template or scenario Vibe Check should handle.
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to get done?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Vibe Check to do?
+    validations:
+      required: true

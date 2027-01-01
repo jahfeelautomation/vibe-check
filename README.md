@@ -1,5 +1,9 @@
 # Vibe Check
 
+[![License: MIT](https://img.shields.io/github/license/jahfeelautomation/vibe-check)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/jahfeelautomation/vibe-check)](https://github.com/jahfeelautomation/vibe-check/commits/main)
+[![Overview page](https://img.shields.io/badge/overview-GitHub%20Pages-blue)](https://jahfeelautomation.github.io/vibe-check/)
+
 **The evidence editor for the claim your AI-built app is ready to launch.**
 
 Vibe Check reviews one claim from a small AI agency or independent builder:
@@ -146,6 +150,10 @@ states the resulting evidence ceiling.
 
 - [One-page overview](docs/index.html)
 - [60-second demo script](docs/demo-script.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
